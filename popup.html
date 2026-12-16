@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>peekaoo</title>
+<style>
+@font-face{font-family:"Jersey 10";src:url(fonts/jersey-10.woff2) format("woff2")}
+:root{--ink:#23202b;--mut:#4c4a55;--bg:#cfe5f7}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;width:320px;min-height:240px;background:var(--bg);color:var(--ink);font:20px/1.15 "Jersey 10",monospace;-webkit-font-smoothing:none}
+main{padding:16px 20px 20px}
+.host{color:var(--mut);font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-size:160px;line-height:.74;margin:34px 0 14px -2px}
+.face{font-size:48px;line-height:1;white-space:nowrap}
+.line{margin-top:6px;height:46px}
+.line div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:23px}
+#l2{color:var(--mut)}
+ul{list-style:none;margin:16px -8px 0;padding:0}
+li{display:flex;align-items:baseline;gap:8px;font-size:20px;line-height:1.5;padding:0 8px;cursor:default;outline:none}
+li:hover,li:focus-visible{background:rgba(35,32,43,.08)}
+ul:has(li:hover) li:not(:hover),ul:has(li:focus-visible) li:not(:focus-visible){color:var(--mut)}
+.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.kind{color:var(--mut);margin-left:auto;white-space:nowrap}
+.ct{white-space:nowrap}
+.note{margin-top:24px;color:var(--mut);font-size:18px;line-height:1.1;display:flex;gap:8px}
+#forget{all:unset;margin-left:auto;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#forget:hover,#forget:focus-visible{color:var(--ink)}
+#forget:disabled{cursor:default;text-decoration:none}
+
+/* opening: only the face moves. nothing fades, slides or scales. */
+.face{display:inline-block;transform-origin:50% 90%}
+.anim.mood-calm .face{animation:bob 1.2s ease-in-out .5s 2}
+.anim.mood-curious .face{animation:tilt 1.4s ease-in-out .5s both}
+.anim.mood-wary .face{animation:glance 1.6s steps(1) .5s both}
+.anim.mood-alarmed .face{animation:shiver .3s steps(4) .45s 2}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes tilt{30%,70%{transform:rotate(-7deg)}100%{transform:rotate(-3deg)}}
+@keyframes glance{0%,100%{transform:none}25%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+@keyframes shiver{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.anim *{animation:none!important}}
+</style></head><body class="anim">
+<main>
+  <div class="host" id="host"></div>
+  <div class="num" id="num">0</div>
+  <div class="face" id="face"></div>
+  <div class="line"><div id="l1"></div><div id="l2"></div></div>
+  <ul id="list"></ul>
+  <div class="note"><span>only looks, doesn't block.</span><button id="forget" title="clear the list of sites each tracker was seen on">forget history</button></div>
+</main>
+<script src="trackers.js"></script><script src="popup.js"></script>
+</body></html>
